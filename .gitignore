@@ -1,0 +1,23 @@
+# Virtualenv — 119 MB of the 120 MB on disk. Never commit.
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# macOS
+.DS_Store
+
+# Decks and exports: these carry internal support metrics and quoted ticket
+# detail. They are submitted through the hackathon form, not through git.
+*.pptx
+*.pdf
+*.key
+
+# Local env / credentials — nothing here should ever be committed.
+.env
+.env.*
+*.pem
+aws-*.json

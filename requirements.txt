@@ -1,0 +1,4 @@
+mcp==2.0.0
+# boto3 is only needed for the live dev-account provider (REACH_DATA_SOURCE=dev).
+# The default fixtures provider has no external dependencies.
+boto3>=1.34
