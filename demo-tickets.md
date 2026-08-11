@@ -10,11 +10,16 @@ You don't need to format anything or name a tool.
 
 ## ① The one it can answer — start here
 
+Two versions. **Use ①a when presenting.** They behave differently, and the
+difference is worth understanding before you stand in front of anyone.
+
+### ①a — presentation variant
+
 > **Subject:** Payment made but service still suspended
 >
 > Customer called in, very frustrated. Says she paid her bill last week through
 > the payment link we sent, but her line is still suspended and the app is
-> asking her to pay again. She's worried she's been charged twice now.
+> asking her to pay again.
 >
 > Account: **5550142201**
 >
@@ -22,10 +27,34 @@ You don't need to format anything or name a tool.
 > actually reached us and why the line hasn't come back on.
 
 **Expect:** payment succeeded 22 July, suspension was 20 July, reconnection never
-ran → **confidence 0.91, auto-resolve.**
+ran → `paid_but_suspended`, **confidence 0.91, auto-resolve**, remedy `reconnect`.
 
 **Point at:** the evidence rows, then the confidence number. *"Deterministic
 rules produced that. The model can't change it."*
+
+Her double-charge worry is still worth saying out loud — just say it yourself
+rather than putting it in the ticket. When the answer lands, add: *"and it found
+exactly one successful payment, which answers her third worry too."* That is
+citable from the ledger: one `FAILED` on 18 July, one `SUCCESS` on 22 July.
+
+### ①b — full original, including the double-charge fear
+
+> Same as above, but with this sentence restored after "pay again":
+>
+> *She's worried she's been charged twice now.*
+
+**Expect:** `claim_exceeds_our_records`, **confidence 0.40, escalate**, with
+`paid_but_suspended` demoted to `otherFindings`.
+
+**This is correct behaviour, not a bug.** If the model reads "charged twice" and
+passes `claimed_charge_count=2`, the claim exceeds what the ledger contains — the
+extra charge would only be visible in the payment gateway, which this server
+cannot read. An unverifiable finding deliberately outranks a confident one,
+because a fact sitting outside our data governs the whole answer.
+
+So ①b is the honest-but-slower story, and it lands on the same note as ticket ②.
+Avoid it when your opening line has just promised the audience an answer — the
+tool will correctly decline to give one.
 
 ---
 
